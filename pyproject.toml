@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aoe4-mcp"
+description = "AoE4 MCP server for Windows single-player. Use grid commands, screenshots and clicks, with optional SCAR game-mode telemetry for economy and population."
+version = "0.1.0"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+dependencies = ["mcp>=1.26,<2", "Pillow>=11.3,<14", "pywin32>=308; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+test = ["lupa>=2.4,<3"]
+
+[project.scripts]
+aoe4-mcp = "aoe4_mcp.server:main"
+
+[project.urls]
+Repository = "https://github.com/milddrunker/aoe4-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aoe4_mcp"]
+
+[tool.ruff]
+line-length = 104

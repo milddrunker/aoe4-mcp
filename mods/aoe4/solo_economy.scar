@@ -1,0 +1,26 @@
+-- Integrate into the local Game Mode script and call SGM_Start() from
+-- its existing OnInit callback. No control channel or global opponent data.
+function SGM_Tick()
+    local me = nil
+    for i = 1, World_GetPlayerCount() do
+        local p = World_GetPlayerAt(i)
+        if Player_IsHuman(p) then
+            if me ~= nil then return end
+            me = p
+        end
+    end
+    if me == nil then return end
+    local function n(v) return tostring(math.floor(v)) end
+    local row = "[SGM4:1] " .. n(World_GetGameTime())
+    row = row .. " " .. n(Player_GetResource(me, RT_Food))
+    row = row .. " " .. n(Player_GetResource(me, RT_Wood))
+    row = row .. " " .. n(Player_GetResource(me, RT_Gold))
+    row = row .. " " .. n(Player_GetResource(me, RT_Stone))
+    row = row .. " " .. n(Player_GetCurrentPopulation(me, CT_Personnel))
+    row = row .. " " .. n(Player_GetMaxPopulation(me, CT_Personnel))
+    print(row .. " END")
+end
+
+function SGM_Start()
+    Rule_AddInterval(SGM_Tick, 2)
+end
